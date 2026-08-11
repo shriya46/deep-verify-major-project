@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep-Verify Portal | AI Misinformation Detection</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header class="glass-nav">
+        <div class="nav-container">
+            <h1 class="logo"><i class="fa-solid fa-shield-halved"></i> Deep-Verify</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#verify">Verify Content</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2>Combatting AI-Generated Misinformation in Indian Elections</h2>
+                <p>Advanced AI verification portal to detect deepfake videos, images, and false political news.</p>
+                <a href="#verify" class="btn-primary">Start Verifying</a>
+            </div>
+        </section>
+
+        <section id="verify" class="verify-section">
+            <div class="glass-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('news')">
+                        <i class="fa-regular fa-newspaper"></i> Fake News
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('deepfake')">
+                        <i class="fa-solid fa-video"></i> Deepfake
+                    </button>
+                </div>
+
+                <div class="tab-content" id="news-tab">
+                    <h3>Verify Political News</h3>
+                    <p>Enter the news text or a URL to check its authenticity.</p>
+                    <form id="news-form">
+                        <textarea id="news-input" placeholder="Paste news article text here..." required></textarea>
+                        <button type="submit" class="btn-submit">Analyze News</button>
+                    </form>
+                </div>
+
+                <div class="tab-content hidden" id="deepfake-tab">
+                    <h3>Verify Media (Deepfake)</h3>
+                    <p>Upload a video or image to detect AI manipulation.</p>
+                    <form id="deepfake-form">
+                        <div class="file-drop-area">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span class="file-msg">Drag & drop or click to upload file</span>
+                            <input class="file-input" type="file" id="media-upload" accept="video/*,image/*" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Analyze Media</button>
+                    </form>
+                </div>
+
+                <!-- Loader & Results -->
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing the content...</p>
+                </div>
+
+                <div id="result-box" class="result-card hidden">
+                    <h4 id="result-title">Result</h4>
+                    <div class="score-circle">
+                        <span id="result-score">--</span>
+                    </div>
+                    <p id="result-desc">Awaiting analysis.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Deep-Verify Portal. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
